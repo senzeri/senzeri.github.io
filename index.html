@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мої думки</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f2f2;--card:#fff;--ink:#111;--muted:#6b6b6b;--line:#ddd}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f0f0f;--card:#1b1b1b;--ink:#f2f2f2;--muted:#999;--line:#2e2e2e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:32px 16px}
+h1{font-size:2.2rem;border-bottom:3px solid var(--ink);padding-bottom:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px;overflow-wrap:anywhere}
+h2{font-size:1.2rem;margin:4px 0}
+p{white-space:pre-wrap;margin:8px 0 0}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Мої думки</h1>
+<div id="feed"></div>
+</main>
+<script src="posts.js"></script>
+<script>
+const feed=document.getElementById("feed");
+if(typeof posts==="undefined")feed.textContent="Пости не завантажились. Перевір файл posts.js: коми, дужки й лапки.";
+else posts.forEach(p=>{
+  const a=document.createElement("article");
+  [["small",p.date],["h2",p.title],["p",p.text]].forEach(([tag,value])=>{
+    if(!value)return;
+    const e=document.createElement(tag);e.textContent=value;a.append(e);
+  });
+  feed.append(a);
+});
+</script>
+</body>
+</html>
